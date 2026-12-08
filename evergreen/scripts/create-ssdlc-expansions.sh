@@ -6,7 +6,7 @@ export SBOM_FILENAME="${PRODUCT_NAME}-${release_version}.sbom.json"
 export SBOM_LICENSES="${PRODUCT_NAME}.licenses.cdx.json"
 export SBOM_VULN="${PRODUCT_NAME}-${release_version}.merge.grype.cdx.json"
 export AUGMENTED_SBOM_FILENAME="${PRODUCT_NAME}-${release_version}.augmented.sbom.json"
-
+export ALLOW_VULNS="${AllowVulns}"
 cat <<EOT >${working_dir}/ssdlc-expansions.yml
 SBOM_DIR: "$SBOM_DIR"
 PRODUCT_NAME: "$PRODUCT_NAME"
@@ -16,4 +16,5 @@ SBOM_FILENAME: "$SBOM_FILENAME"
 SBOM_LICENSES: "$SBOM_LICENSES"
 SBOM_VULN: "$SBOM_VULN"
 AUGMENTED_SBOM_FILENAME: "$AUGMENTED_SBOM_FILENAME"
+ALLOW_VULNS: "$ALLOW_VULNS"
 EOT
