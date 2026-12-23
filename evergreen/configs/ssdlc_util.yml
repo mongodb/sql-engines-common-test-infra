@@ -63,6 +63,7 @@ functions:
           - author_email
           - release_version
           - github_repo
+          - readme_branch
           - product_name
           - signing_section_bookmark
           - working_dir
