@@ -16,7 +16,7 @@ See SBOM at URL: %SBOM_URL%
 See report at URL: %SARIF_URL%
 
 **Signature Information**  
-Product is signed with signatures available which can be verified by following the instructions from our [README](https://github.com/mongodb/%REPO_NAME%/blob/main/README.md#%SIGNING_SECTION_BOOKMARK%).
+Product is signed with signatures available which can be verified by following the instructions from our [README](https://github.com/mongodb/%REPO_NAME%/blob/%README_BRANCH%/README.md#%SIGNING_SECTION_BOOKMARK%).
 
 **Known Vulnerabilities**  
 Any vulnerabilities that may be shown in the links referenced above have been reviewed and accepted by the appropriate reviewers.

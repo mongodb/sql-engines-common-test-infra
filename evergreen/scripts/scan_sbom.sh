@@ -18,6 +18,12 @@ if [[ "$ALLOW_VULNS" != "" ]]; then
   echo "------------------------------------"
 fi
 
+if [[ ! -x "$SBOM_DIR/grype" ]]; then
+  echo "-- Installing Grype into $SBOM_DIR --"
+  curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh |
+    sh -s -- -b "$SBOM_DIR"
+fi
+
 echo "-- Scanning dependency for vulnerabilities --"
 ./$SBOM_DIR/grype sbom:$sbom_path --fail-on low
 echo "---------------------------------------------"

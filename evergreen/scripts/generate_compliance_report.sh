@@ -62,6 +62,12 @@ echo "sed -i.bu "s,%REPO_NAME%,${github_repo},g" ${COMPLIANCE_REPORT_NAME}"
 sed -i.bu "s,%REPO_NAME%,${github_repo},g" ${COMPLIANCE_REPORT_NAME}
 echo "---------------------------"
 
+README_BRANCH="${readme_branch:-main}"
+echo "update the README branch name"
+echo "sed -i.bu "s,%README_BRANCH%,${README_BRANCH},g" ${COMPLIANCE_REPORT_NAME}"
+sed -i.bu "s,%README_BRANCH%,${README_BRANCH},g" ${COMPLIANCE_REPORT_NAME}
+echo "---------------------------"
+
 echo "update the link to signing verification instructions"
 echo "sed -i.bu "s,%SIGNING_SECTION_BOOKMARK%,${signing_section_bookmark},g" ${COMPLIANCE_REPORT_NAME}"
 sed -i.bu "s,%SIGNING_SECTION_BOOKMARK%,${signing_section_bookmark},g" ${COMPLIANCE_REPORT_NAME}
