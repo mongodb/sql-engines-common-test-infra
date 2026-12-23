@@ -6,6 +6,11 @@ export SEMGREP_APP_TOKEN=${semgrep_app_token}
 echo "Running static code analysis with Semgrep..."
 echo "Output sarif file name: ${STATIC_CODE_ANALYSIS_NAME}"
 
+semgrep_config="${semgrep_config:-p/rust}"
+semgrep_exclude="${semgrep_exclude:-integration_test}"
+echo "Using semgrep config ${semgrep_config}"
+echo "Using semgrep exclude ${semgrep_exclude}"
+
 # Setup or use the existing virtualenv for semgrep
 if [[ -f "venv/bin/activate" ]]; then
     echo 'using existing virtualenv'
@@ -20,7 +25,7 @@ python3 -m pip install semgrep
 # Confirm semgrep version
 semgrep --version
 set +e
-semgrep --config p/rust --sarif --exclude "integration_test" --verbose --error --severity=ERROR --sarif-output=${STATIC_CODE_ANALYSIS_NAME} > ${STATIC_CODE_ANALYSIS_NAME}.cmd.verbose.out 2>&1
+semgrep --config ${semgrep_config} --sarif --exclude "${semgrep_exclude}" --verbose --error --severity=ERROR --sarif-output=${STATIC_CODE_ANALYSIS_NAME} > ${STATIC_CODE_ANALYSIS_NAME}.cmd.verbose.out 2>&1
 SCAN_RESULT=$?
 set -e
 

@@ -234,6 +234,8 @@ functions:
         continue_on_err: true
         include_expansions_in_env:
           - semgrep_app_token
+          - semgrep_config
+          - semgrep_exclude
           - working_dir
           - STATIC_CODE_ANALYSIS_NAME
         args:
